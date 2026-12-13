@@ -94,6 +94,12 @@ export default {
     if (requestUrl.pathname === '/script.js') {
       const scriptContent = `
         (function() {
+          try {
+            // 'true' または '1' が設定されていれば記録せずに終了
+            const disabled = localStorage.getItem('kunimi.disabled');
+            if (disabled === 'true' || disabled === '1') return;
+          } catch (e) {}
+
           const workerUrl = "https://${requestUrl.hostname}/log.gif";
           const cacheBuster = Date.now();
           const img = new Image();

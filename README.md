@@ -118,6 +118,8 @@ Once deployed, add the following script tag to the `<head>` or just before the c
 
 ```
 
+*Tip: To exclude your own visits, run `localStorage.setItem('kunimi.disabled', 'true')` in your browser's developer console on your site (use `removeItem` to re-enable).*
+
 ---
 
 ## 🛠 Data Management
